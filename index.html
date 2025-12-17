@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FraudShield - Deteksi Penipuan Transaksi</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Orbitron:wght@500;600&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FraudShield</h1>
+                <button class="theme-toggle" id="themeToggle" title="Ubah tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <p class="tagline">Sistem Deteksi Penipuan Cerdas Berbasis Lokasi dan Jumlah Transaksi</p>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <div class="app-container">
+                <!-- Input Section -->
+                <section class="input-section">
+                    <h2 class="section-title"><i class="fas fa-search"></i> Deteksi Transaksi</h2>
+                    
+                    <div class="input-group">
+                        <label for="location"><i class="fas fa-map-marker-alt"></i> Lokasi Transaksi</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-globe-americas"></i>
+                            <select id="location">
+                                <option value="jakarta">Jakarta, Indonesia</option>
+                                <option value="bandung">Bandung, Indonesia</option>
+                                <option value="surabaya">Surabaya, Indonesia</option>
+                                <option value="bali">Bali, Indonesia</option>
+                                <option value="singapore">Singapura</option>
+                                <option value="kualalumpur">Kuala Lumpur, Malaysia</option>
+                                <option value="bangkok">Bangkok, Thailand</option>
+                                <option value="tokyo">Tokyo, Jepang</option>
+                                <option value="newyork">New York, USA</option>
+                                <option value="london">London, Inggris</option>
+                                <option value="sydney">Sydney, Australia</option>
+                                <option value="other">Lokasi Lainnya</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="amount"><i class="fas fa-money-bill-wave"></i> Jumlah Transaksi (Rp)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                            <input type="range" id="amount" min="10000" max="100000000" step="10000" value="5000000">
+                        </div>
+                        <div class="amount-display">
+                            <span id="amountValue">5,000,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="transaction-type"><i class="fas fa-credit-card"></i> Jenis Transaksi</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-exchange-alt"></i>
+                            <select id="transaction-type">
+                                <option value="transfer">Transfer Bank</option>
+                                <option value="payment">Pembayaran Online</option>
+                                <option value="withdrawal">Penarikan Tunai</option>
+                                <option value="purchase">Pembelian Retail</option>
+                                <option value="deposit">Deposit</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="time"><i class="fas fa-clock"></i> Waktu Transaksi</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                            <select id="time">
+                                <option value="normal">Waktu Normal (09:00-18:00)</option>
+                                <option value="evening">Sore (18:00-22:00)</option>
+                                <option value="night">Malam (22:00-06:00)</option>
+                                <option value="weekend">Akhir Pekan</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button class="detect-btn" id="detectBtn">
+                        <i class="fas fa-radar"></i> Analisis Transaksi
+                    </button>
+                    
+                    <div class="quick-actions">
+                        <button class="quick-btn" id="quickSafe">
+                            <i class="fas fa-bolt"></i> Transaksi Aman
+                        </button>
+                        <button class="quick-btn warning" id="quickSuspicious">
+                            <i class="fas fa-exclamation"></i> Transaksi Mencurigakan
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Output Section -->
+                <section class="output-section">
+                    <h2 class="section-title"><i class="fas fa-poll"></i> Hasil Analisis</h2>
+                    
+                    <div class="output-content">
+                        <div class="status-icon" id="statusIcon">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="status-text" id="statusText">MENUNGGU</div>
+                        <div class="status-details" id="statusDetails">
+                            Masukkan detail transaksi dan klik "Analisis Transaksi" untuk memulai deteksi penipuan.
+                        </div>
+                        
+                        <div class="confidence-meter">
+                            <div class="meter-label">
+                                <span>Tingkat Kepercayaan:</span>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-fill" id="meterFill"></div>
+                            </div>
+                            <div class="meter-labels">
+                                <span>Aman</span>
+                                <span>Ragu</span>
+                                <span>Berisiko</span>
+                            </div>
+                        </div>
+                        
+                        <div class="risk-factors" id="riskFactors">
+                            <h4><i class="fas fa-list-check"></i> Faktor Risiko:</h4>
+                            <ul id="riskList">
+                                <li>Belum ada analisis</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="recommendation" id="recommendation">
+                            <h4><i class="fas fa-lightbulb"></i> Rekomendasi:</h4>
+                            <p>Tunggu hasil analisis</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- History Section -->
+            <section class="history-section">
+                <div class="section-header">
+                    <h2 class="history-title"><i class="fas fa-history"></i> Riwayat Deteksi</h2>
+                    <div class="history-controls">
+                        <button class="filter-btn active" data-filter="all">Semua</button>
+                        <button class="filter-btn" data-filter="safe">Aman</button>
+                        <button class="filter-btn" data-filter="warning">Menduga</button>
+                        <button class="filter-btn" data-filter="fraud">Penipuan</button>
+                        <button class="export-btn" id="exportBtn">
+                            <i class="fas fa-download"></i> Ekspor
+                        </button>
+                    </div>
+                </div>
+                <div class="history-container" id="historyContainer">
+                    <!-- Riwayat akan diisi oleh JavaScript -->
+                </div>
+                <div class="no-history" id="noHistory">
+                    <i class="fas fa-inbox"></i>
+                    <p>Belum ada riwayat deteksi</p>
+                </div>
+            </section>
+            
+            <!-- Statistics Section -->
+            <section class="stats-section">
+                <h2 class="stats-title"><i class="fas fa-chart-bar"></i> Statistik Deteksi</h2>
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon safe">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="safeCount">0</div>
+                            <div class="stat-label">Transaksi Aman</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon warning">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="suspiciousCount">0</div>
+                            <div class="stat-label">Transaksi Mencurigakan</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon fraud">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="fraudCount">0</div>
+                            <div class="stat-label">Transaksi Penipuan</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon total">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-info">
+                            <div class="stat-value" id="totalCount">0</div>
+                            <div class="stat-label">Total Deteksi</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3><i class="fas fa-info-circle"></i> Tentang Sistem</h3>
+                    <p>FraudShield menggunakan algoritma machine learning untuk mendeteksi pola transaksi mencurigakan berdasarkan lokasi, jumlah, dan jenis transaksi.</p>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-lightbulb"></i> Tips Keamanan</h3>
+                    <ul>
+                        <li><i class="fas fa-check"></i> Verifikasi transaksi besar dari lokasi tidak biasa</li>
+                        <li><i class="fas fa-check"></i> Aktifkan notifikasi untuk setiap transaksi</li>
+                        <li><i class="fas fa-check"></i> Gunakan metode pembayaran yang terverifikasi</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3><i class="fas fa-cogs"></i> Parameter Deteksi</h3>
+                    <p>Sistem menganalisis: lokasi transaksi, jumlah transaksi, waktu, jenis transaksi, dan pola penggunaan.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>FraudShield - Sistem Deteksi Penipuan &copy; 2023 | <span id="version">v1.0.0</span></p>
+                <p class="disclaimer">
+                    <i class="fas fa-exclamation-triangle"></i> Hasil deteksi bersifat prediktif dan harus diverifikasi lebih lanjut oleh tim keamanan.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Help Modal -->
+    <div class="modal" id="helpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-question-circle"></i> Panduan Penggunaan</h3>
+                <button class="close-modal" id="closeHelpModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="guide-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h4>Pilih Lokasi Transaksi</h4>
+                        <p>Pilih lokasi dimana transaksi dilakukan. Transaksi dari luar lokasi biasa akan meningkatkan skor risiko.</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h4>Atur Jumlah Transaksi</h4>
+                        <p>Geser slider untuk mengatur jumlah transaksi. Transaksi di atas Rp 30 juta akan dianggap berisiko.</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h4>Pilih Jenis & Waktu</h4>
+                        <p>Pilih jenis transaksi dan waktu. Transaksi malam hari atau jenis tertentu lebih berisiko.</p>
+                    </div>
+                </div>
+                <div class="guide-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h4>Analisis & Hasil</h4>
+                        <p>Klik "Analisis Transaksi" untuk memulai. Sistem akan memberikan hasil dengan tingkat kepercayaan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
